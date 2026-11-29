@@ -1,0 +1,48 @@
+---
+- name: Installing dependencies
+  ansible.builtin.package:
+    name: ufw
+
+- name: Allowing all outgoing traffic
+  community.general.ufw:
+    default: allow
+    direction: outgoing
+
+- name: Denying all incoming traffic
+  community.general.ufw:
+    default: deny
+    direction: incoming
+
+- name: Adding rules
+  ansible.builtin.include_tasks:
+    file: add_rule.yml
+  loop: "{{ ufw_rules }}"
+  notify: Reload ufw
+
+- name: Deleting rules
+  ansible.builtin.include_tasks:
+    file: add_rule.yml
+  loop: "{{ ansible_facts['local'] | default(ufw_rules) | difference(ufw_rules) }}"
+  notify: Reload ufw
+
+- name: Creating facts.d directory
+  ansible.builtin.file:
+    state: directory
+    path: /etc/ansible/facts.d
+    mode: "0600"
+    owner: root
+    recurse: true
+  register: facts_directory
+
+- name: Saving current state
+  ansible.builtin.copy:
+    content: "{{ ufw_rules | to_json }}"
+    dest: "{{ facts_directory.path }}/ufw_rules.fact"
+    mode: "0600"
+    owner: root
+
+- name: Starting and enabling ufw
+  ansible.builtin.service:
+    name: "{{ ufw_service_name | default('ufw') }}"
+    state: started
+    enabled: true

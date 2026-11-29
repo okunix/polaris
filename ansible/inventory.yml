@@ -1,0 +1,15 @@
+polaris:
+  hosts:
+    polaris.local:
+      ansible_port: 2244
+
+prod:
+  children:
+    polaris: {}
+
+k3s_cluster:
+  children:
+    server:
+      children:
+        polaris: {}
+    agent: {}

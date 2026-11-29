@@ -1,0 +1,38 @@
+---
+- name: Establish SSH connection
+  hosts: all
+  become: false
+  gather_facts: false
+  tasks:
+    - name: Check desired ssh port
+      delegate_to: localhost
+      failed_when: false
+      ansible.builtin.wait_for:
+        host: "{{ ansible_host }}"
+        port: "{{ ansible_port }}"
+        timeout: 10
+        state: started
+      register: ssh_desired_port
+    - name: Check default ssh port
+      delegate_to: localhost
+      when: ssh_desired_port.failed
+      ansible.builtin.wait_for:
+        host: "{{ ansible_host }}"
+        port: 22
+        timeout: 10
+        state: started
+      register: ssh_default_port
+
+    - name: Changing port
+      when: ssh_default_port is defined and ssh_default_port.state is defined
+      block:
+        - name: Saving target ssh port
+          ansible.builtin.set_fact:
+            target_ssh_port: "{{ ansible_port }}"
+        - name: Setting ansible_port to ssh default
+          ansible.builtin.set_fact:
+            ansible_port: "22"
+
+    - name: Printing ansible_port
+      ansible.builtin.debug:
+        var: ansible_port

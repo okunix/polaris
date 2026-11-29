@@ -1,0 +1,52 @@
+---
+- name: Configure sshd
+  hosts: all
+  become: true
+  tags:
+    - sshd
+  vars:
+    sshd_port: "{{ target_ssh_port | default(22) }}"
+    sshd_service: "{{ sshd_service_name | default('sshd') }}"
+  handlers:
+    - name: Restart sshd
+      ansible.builtin.service:
+        name: "{{ sshd_service }}"
+        state: restarted
+  tasks:
+    - name: Adjusting sshd_config
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        line: "{{ item.line }}"
+        regex: "{{ item.regex }}"
+        validate: "sshd -T -f %s"
+      loop:
+        - line: "Port {{ sshd_port }}"
+          regex: "^#?Port"
+        - line: "PermitRootLogin no"
+          regex: "^#?PermitRootLogin"
+        - line: "PubkeyAuthentication yes"
+          regex: "^#?PubkeyAuthentication"
+        - line: "PasswordAuthentication no"
+          regex: "^#?PasswordAuthentication"
+        - line: "PermitEmptyPasswords no"
+          regex: "^#?PermitEmptyPasswords"
+        - line: "KerberosAuthentication no"
+          regex: "^#?KerberosAuthentication"
+        - line: "UsePAM yes"
+          regex: "^#?UsePAM"
+        - line: "X11Forwarding no"
+          regex: "^#?X11Forwarding"
+      notify: Restart sshd
+
+    - name: Flushing handlers
+      ansible.builtin.meta: flush_handlers
+
+    - name: Changing ansible ssh port
+      ansible.builtin.set_fact:
+        ansible_port: "{{ sshd_port }}"
+
+    - name: Enable and start sshd
+      ansible.builtin.service:
+        name: "{{ sshd_service }}"
+        state: started
+        enabled: true

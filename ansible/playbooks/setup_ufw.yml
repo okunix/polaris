@@ -1,0 +1,7 @@
+---
+- name: Setup ufw
+  hosts: polaris
+  become: true
+  gather_facts: true
+  roles:
+    - role: ufw

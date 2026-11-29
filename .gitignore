@@ -1,0 +1,6 @@
+.ansible/
+.venv/
+venv/
+bin/
+.DS_Store
+.vault_password

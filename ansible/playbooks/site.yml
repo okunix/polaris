@@ -1,0 +1,25 @@
+---
+- name: Establishing connection
+  ansible.builtin.import_playbook: establish_connection.yml
+  tags:
+    - always
+
+- name: Setting up an admin user
+  ansible.builtin.import_playbook: setup_admin.yml
+  tags:
+    - admin
+
+- name: Configuring sshd
+  ansible.builtin.import_playbook: configure_sshd.yml
+  tags:
+    - sshd
+
+- name: Setting up ufw
+  ansible.builtin.import_playbook: setup_ufw.yml
+  tags:
+    - ufw
+
+- name: Setting up k3s
+  ansible.builtin.import_playbook: k3s.orchestration.site
+  tags:
+    - k3s
