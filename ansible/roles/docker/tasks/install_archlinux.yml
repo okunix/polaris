@@ -1,0 +1,7 @@
+---
+- name: Installing docker
+  community.general.pacman:
+    name:
+      - docker
+      - docker-buildx
+      - docker-compose

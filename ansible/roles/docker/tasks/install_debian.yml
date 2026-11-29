@@ -1,0 +1,55 @@
+---
+- name: Removing conflicting packages
+  ansible.builtin.apt:
+    name:
+      - docker.io
+      - docker-compose
+      - docker-doc
+      - docker-buildx
+      - podman-docker
+    state: absent
+
+- name: Installing dependencies
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - gnupg
+      - python3-debian
+
+- name: Creating keyrings dir
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: "0755"
+  register: apt_keyrings_dir
+
+- name: Downloading gpg key
+  ansible.builtin.get_url:
+    url: https://download.docker.com/linux/debian/gpg
+    dest: "{{ apt_keyrings_dir.path }}/docker.asc"
+    mode: "0644"
+    owner: root
+  register: apt_docker_key
+
+- name: Adding deb822 repository
+  ansible.builtin.deb822_repository:
+    name: docker
+    types: deb
+    uris: https://download.docker.com/linux/debian
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    architectures: "{{ ansible_facts['machine'] | regex_replace('x86_64', 'amd64') }}"
+    signed_by: "{{ apt_docker_key.dest }}"
+  notify: Update apt
+
+- name: Flush handlers
+  ansible.builtin.meta: flush_handlers
+
+- name: Installing docker
+  ansible.builtin.apt:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-buildx-plugin
+      - docker-compose-plugin

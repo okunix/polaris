@@ -1,0 +1,7 @@
+---
+- name: Installing docker
+  community.general.apk:
+    name:
+      - docker
+      - docker-cli-buildx
+      - docker-cli-compose
