@@ -24,7 +24,7 @@
       register: ssh_default_port
 
     - name: Changing port
-      when: ssh_default_port is defined and ssh_default_port.state is defined
+      when: ssh_default_port is defined and ssh_default_port.state is defined and ssh_default_port.state == 'started'
       block:
         - name: Saving target ssh port
           ansible.builtin.set_fact:
