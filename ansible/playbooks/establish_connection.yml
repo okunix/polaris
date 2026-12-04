@@ -4,7 +4,11 @@
   become: false
   gather_facts: false
   tasks:
-    - name: Check desired ssh port
+    - name: Setting target port
+      ansible.builtin.set_fact:
+        target_ssh_port: "{{ ansible_port }}"
+
+    - name: Check target ssh port
       delegate_to: localhost
       ignore_errors: true
       ansible.builtin.wait_for:
@@ -12,26 +16,12 @@
         port: "{{ ansible_port }}"
         timeout: 10
         state: started
-      register: ssh_desired_port
-    - name: Check default ssh port
-      delegate_to: localhost
-      when: ssh_desired_port.failed
-      ansible.builtin.wait_for:
-        host: "{{ inventory_hostname }}"
-        port: 22
-        timeout: 10
-        state: started
-      register: ssh_default_port
+      register: target_port_check
 
-    - name: Changing port
-      when: ssh_default_port is defined and ssh_default_port.state is defined and ssh_default_port.state == 'started'
-      block:
-        - name: Saving target ssh port
-          ansible.builtin.set_fact:
-            target_ssh_port: "{{ ansible_port }}"
-        - name: Setting ansible_port to ssh default
-          ansible.builtin.set_fact:
-            ansible_port: "22"
+    - name: Falling back to default ssh port
+      when: target_port_check.failed
+      ansible.builtin.set_fact:
+        ansible_port: "22"
 
     - name: Printing ansible_port
       ansible.builtin.debug:
