@@ -8,5 +8,6 @@
     logging: "{{ item.logging | default(omit) }}"
     from_ip: "{{ from_ip }}"
   loop_control:
-    index_var: from_ip
+    loop_var: from_ip
   loop: "{{ [item.from_ip] | default(['any']) | flatten }}"
+  notify: Reload ufw

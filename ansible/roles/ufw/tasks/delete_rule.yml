@@ -9,5 +9,6 @@
     from_ip: "{{ from_ip }}"
     delete: true
   loop_control:
-    index_var: from_ip
+    loop_var: from_ip
   loop: "{{ [item.from_ip] | default(['any']) | flatten }}"
+  notify: Reload ufw
