@@ -4,6 +4,11 @@
   tags:
     - always
 
+- name: Setting up sudo
+  ansible.builtin.import_playbook: setup_sudo.yml
+  tags:
+    - sudo
+
 - name: Setting up an admin user
   ansible.builtin.import_playbook: setup_admin.yml
   tags:
