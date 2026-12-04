@@ -6,9 +6,9 @@
   tasks:
     - name: Check desired ssh port
       delegate_to: localhost
-      failed_when: false
+      ignore_errors: true
       ansible.builtin.wait_for:
-        host: "{{ ansible_host }}"
+        host: "{{ inventory_hostname }}"
         port: "{{ ansible_port }}"
         timeout: 10
         state: started
@@ -17,7 +17,7 @@
       delegate_to: localhost
       when: ssh_desired_port.failed
       ansible.builtin.wait_for:
-        host: "{{ ansible_host }}"
+        host: "{{ inventory_hostname }}"
         port: 22
         timeout: 10
         state: started
