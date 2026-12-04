@@ -1,23 +1,19 @@
 ---
 - name: Setup an admin user
   hosts: all
+  become: true
+  gather_facts: true
   tasks:
-    - name: Downloading sudo
-      ansible.builtin.package:
-        name: sudo
-
-    - name: Creating wheel group
-      ansible.builtin.group:
-        name: wheel
-
-    - name: Updating sudoers config
-      ansible.builtin.copy:
-        dest: /etc/sudoers.d/wheel
-        content: |
-          %wheel ALL = (ALL:ALL) NOPASSWD: ALL
-        validate: visudo -cf %s
-        mode: "0440"
-        owner: root
+    - name: Downloading user packages
+      tags:
+        - user_packages
+      vars:
+        packages: "{{ user_packages }}"
+      ansible.builtin.include_role:
+        apply:
+          tags:
+            - user_packages
+        name: package
 
     - name: Create user group
       ansible.builtin.group:
@@ -35,8 +31,16 @@
         shell: "{{ user_shell | default('/bin/bash') }}"
       register: created_user
 
+    - name: Copying zshrc
+      when: user_zshrc is defined
+      ansible.builtin.copy:
+        dest: "{{ created_user.home }}/.zshrc"
+        content: "{{ user_zshrc }}"
+        mode: "0644"
+        owner: "{{ created_user.name }}"
+
     - name: Downloading authorized_keys
-      when: "{{ user_authorized_keys is defined }}"
+      when: user_authorized_keys is defined
       ansible.posix.authorized_key:
         user: "{{ created_user.name }}"
         state: present

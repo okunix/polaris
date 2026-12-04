@@ -1,0 +1,24 @@
+---
+- name: Installing packages
+  ansible.builtin.package:
+    name: "{{ packages }}"
+
+- name: Deleting packages
+  ansible.builtin.package:
+    state: absent
+    name: "{{ ansible_local['packages'] | default(packages) | difference(packages) }}"
+
+- name: Creating facts.d directory
+  ansible.builtin.file:
+    state: directory
+    path: /etc/ansible/facts.d
+    mode: "0755"
+    owner: root
+  register: facts_dir
+
+- name: Saving current state
+  ansible.builtin.copy:
+    dest: "{{ facts_dir.path }}/packages.fact"
+    content: "{{ packages | to_json }}"
+    mode: "0644"
+    owner: root
