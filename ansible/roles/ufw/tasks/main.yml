@@ -38,6 +38,10 @@
     mode: "0644"
     owner: root
 
+- name: Enabling ufw
+  community.general.ufw:
+    state: enabled
+
 - name: Starting and enabling ufw
   ansible.builtin.service:
     name: "{{ ufw_service_name | default('ufw') }}"
