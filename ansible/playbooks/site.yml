@@ -8,21 +8,25 @@
   ansible.builtin.import_playbook: setup_sudo.yml
   tags:
     - sudo
+    - initial_setup
 
 - name: Setting up an admin user
   ansible.builtin.import_playbook: setup_admin.yml
   tags:
     - admin
+    - initial_setup
 
 - name: Configuring sshd
   ansible.builtin.import_playbook: configure_sshd.yml
   tags:
     - sshd
+    - initial_setup
 
 - name: Setting up ufw
   ansible.builtin.import_playbook: setup_ufw.yml
   tags:
     - ufw
+    - initial_setup
 
 - name: Setting up k3s
   ansible.builtin.import_playbook: k3s.orchestration.site
