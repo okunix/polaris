@@ -47,6 +47,11 @@
             enabled: true
             state: started
 
+- name: Setting up docker
+  ansible.builtin.import_playbook: setup_docker.yml
+  tags:
+    - docker
+
 - name: Setting up k3s
   ansible.builtin.import_playbook: k3s.orchestration.site
   tags:

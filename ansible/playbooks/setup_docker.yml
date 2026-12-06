@@ -1,0 +1,13 @@
+---
+- name: Setup docker
+  hosts: polaris
+  become: true
+  roles:
+    - role: docker
+  post_tasks:
+    - name: Adding current user to docker group
+      ansible.builtin.user:
+        name: "{{ ansible_user }}"
+        groups:
+          - docker
+        append: true
