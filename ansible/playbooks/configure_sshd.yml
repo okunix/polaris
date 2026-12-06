@@ -41,6 +41,10 @@
     - name: Flushing handlers
       ansible.builtin.meta: flush_handlers
 
+    - name: Changing remote user
+      ansible.builtin.set_fact:
+        ansible_user: "{{ created_user.name }}"
+
     - name: Changing ansible ssh port
       ansible.builtin.set_fact:
         ansible_port: "{{ sshd_port }}"
