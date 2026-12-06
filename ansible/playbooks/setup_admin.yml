@@ -49,11 +49,12 @@
 
     - name: Creating hushlogin file
       ansible.builtin.file:
-        path: "{{ created_user.name }}/.hushlogin"
+        path: "{{ created_user.home }}/.hushlogin"
         state: touch
         modification_time: preserve
         access_time: preserve
         mode: "0640"
+        owner: "{{ created_user.name }}"
 
     - name: Downloading authorized_keys
       when: user_authorized_keys is defined
