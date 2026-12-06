@@ -6,9 +6,6 @@
     proto: "{{ item.proto | default(omit) }}"
     log: "{{ item.log | default(omit) }}"
     logging: "{{ item.logging | default(omit) }}"
-    from_ip: "{{ from_ip }}"
+    from_ip: "{{ item.from_ip | default(omit) }}"
     delete: true
-  loop_control:
-    loop_var: from_ip
-  loop: "{{ [item.from_ip] | default(['any']) | flatten }}"
   notify: Reload ufw
