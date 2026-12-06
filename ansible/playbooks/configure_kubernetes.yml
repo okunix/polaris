@@ -1,0 +1,33 @@
+- name: Setting up kubernetes resources
+  hosts: polaris
+  tasks:
+    - name: Installing kubernetes package
+      become: true
+      block:
+        - name: Installing kubernetes package (Alpine)
+          when: ansible_facts['os_family'] | lower == 'alpine'
+          ansible.builtin.package:
+            name: py3-kubernetes
+        - name: Installing kubernetes package (Debian)
+          when: ansible_facts['os_family'] | lower == 'debian'
+          ansible.builtin.apt:
+            name: python3-kubernetes
+
+    - name: Configure traefik to listen on custom ports
+      kubernetes.core.k8s:
+        state: present
+        definition:
+          apiVersion: helm.cattle.io/v1
+          kind: HelmChartConfig
+          metadata:
+            name: traefik
+            namespace: kube-system
+          spec:
+            valuesContent: |
+              ports:
+                web:
+                  port: 9080
+                  exposedPort: 9080
+                websecure:
+                  port: 9443
+                  exposedPort: 9443

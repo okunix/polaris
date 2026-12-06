@@ -51,3 +51,8 @@
   ansible.builtin.import_playbook: k3s.orchestration.site
   tags:
     - k3s
+
+- name: Configuring kubernetes resources
+  ansible.builtin.import_playbook: configure_kubernetes.yml
+  tags:
+    - configure_kubernetes
