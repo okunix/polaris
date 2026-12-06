@@ -28,6 +28,24 @@
     - ufw
     - initial_setup
 
+- name: Enabling cgroups
+  hosts: polaris
+  become: true
+  tags:
+    - k3s
+    - cgroups
+  tasks:
+    - name: Installing cgroup-tools
+      when: ansible_facts['os_family'] | lower == 'alpine'
+      ansible.builtin.package:
+        name: cgroup-tools
+    - name: Enabling cgroups
+      when: ansible_facts['os_family'] | lower == 'alpine'
+      ansible.builtin.service:
+        name: cgroups
+        enabled: true
+        state: started
+
 - name: Setting up k3s
   ansible.builtin.import_playbook: k3s.orchestration.site
   tags:
