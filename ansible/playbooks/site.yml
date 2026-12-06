@@ -35,16 +35,17 @@
     - k3s
     - cgroups
   tasks:
-    - name: Installing cgroup-tools
+    - name: Enabling cgroups on alpine linux
       when: ansible_facts['os_family'] | lower == 'alpine'
-      ansible.builtin.package:
-        name: cgroup-tools
-    - name: Enabling cgroups
-      when: ansible_facts['os_family'] | lower == 'alpine'
-      ansible.builtin.service:
-        name: cgroups
-        enabled: true
-        state: started
+      block:
+        - name: Adding cgroups-tools package
+          ansible.builtin.package:
+            name: cgroup-tools
+        - name: Starting and enabling cgroup service
+          ansible.builtin.service:
+            name: cgroups
+            enabled: true
+            state: started
 
 - name: Setting up k3s
   ansible.builtin.import_playbook: k3s.orchestration.site
