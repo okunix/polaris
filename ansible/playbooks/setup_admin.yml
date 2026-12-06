@@ -36,8 +36,24 @@
       ansible.builtin.copy:
         dest: "{{ created_user.home }}/.zshrc"
         content: "{{ user_zshrc }}"
-        mode: "0644"
+        mode: "0640"
         owner: "{{ created_user.name }}"
+
+    - name: Copying vimrc
+      when: user_vimrc is defined
+      ansible.builtin.copy:
+        dest: "{{ created_user.home }}/.vimrc"
+        content: "{{ user_vimrc }}"
+        mode: "0640"
+        owner: "{{ created_user.name }}"
+
+    - name: Creating hushlogin file
+      ansible.builtin.file:
+        path: "{{ created_user.name }}/.hushlogin"
+        state: touch
+        modification_time: preserve
+        access_time: preserve
+        mode: "0640"
 
     - name: Downloading authorized_keys
       when: user_authorized_keys is defined
