@@ -29,23 +29,10 @@
     - initial_setup
 
 - name: Enabling cgroups
-  hosts: polaris
-  become: true
+  ansible.builtin.import_playbook: enable_cgroups.yml
   tags:
     - k3s
     - cgroups
-  tasks:
-    - name: Enabling cgroups on alpine linux
-      when: ansible_facts['os_family'] | lower == 'alpine'
-      block:
-        - name: Adding cgroups-tools package
-          ansible.builtin.package:
-            name: cgroup-tools
-        - name: Starting and enabling cgroup service
-          ansible.builtin.service:
-            name: cgroups
-            enabled: true
-            state: started
 
 - name: Setting up docker
   ansible.builtin.import_playbook: setup_docker.yml

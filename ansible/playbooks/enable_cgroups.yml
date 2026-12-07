@@ -1,0 +1,44 @@
+---
+- name: Enable cgroups
+  hosts: polaris
+  become: true
+  handlers:
+    - name: Reboot
+      ansible.builtin.reboot:
+  tasks:
+    - name: Enabling cgroups on alpine linux
+      when: ansible_facts['os_family'] | lower == 'alpine'
+      block:
+        - name: Adding cgroups-tools package
+          ansible.builtin.package:
+            name: cgroup-tools
+        - name: Starting and enabling cgroup service
+          ansible.builtin.service:
+            name: cgroups
+            enabled: true
+            state: started
+
+    - name: Checking if host machine is Raspberry Pi
+      ansible.builtin.command: grep -qE 'Raspberry Pi' /proc/cpuinfo
+      failed_when: false
+      changed_when: false
+      register: rpi_check
+
+    - name: Enabling cgroups on a Raspberry Pi
+      when: rpi_check.rc == 0
+      block:
+        - name: Check if /boot/firmware/cmdline.txt is present
+          ansible.builtin.stat:
+            path: /boot/firmware/cmdline.txt
+          register: firmware_cmdline_file
+
+        - name: Adjusting cmdline.txt parameters
+          ansible.builtin.replace:
+            path: "{{ firmware_cmdline_file.stat.exists | ternary('/boot/firmware/cmdline.txt', '/boot/cmdline.txt') }}"
+            regexp: '^([\w](?!.*\b{{ item }}\b).*)$'
+            replace: '\1 {{ item }}'
+          loop:
+            - cgroup_memory=1
+            - cgroup_enable=memory
+            - cgroup_enable=cpuset
+          notify: Reboot
