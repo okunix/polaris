@@ -8,6 +8,7 @@ user_packages:
   - fzf
   - curl
   - age
+  - rsync
   - fastfetch
 user_authorized_keys: https://github.com/okunix.keys
 
