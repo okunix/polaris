@@ -6,8 +6,9 @@ user_packages:
   - vim
   - git
   - fzf
-  - curl
   - age
+  - curl
+  - make
   - rsync
   - fastfetch
 user_authorized_keys: https://github.com/okunix.keys
