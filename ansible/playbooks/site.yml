@@ -34,6 +34,31 @@
     - k3s
     - cgroups
 
+- name: Setting up wireguard (for flunnel)
+  hosts: k3s_cluster
+  become: true
+  tags:
+    - k3s
+    - wireguard
+  tasks:
+    - name: Installing wireguard tools (alpine)
+      when: ansible_facts['os_family'] | lower == 'alpine'
+      community.general.apk:
+        name:
+          - wireguard-tools
+          - wireguard-tools-wg-quick
+          - iptables
+    - name: Installing wireguard tools (debian)
+      when: ansible_facts['os_family'] | lower == 'debian'
+      ansible.builtin.apt:
+        name:
+          - wireguard
+
+    - name: Adding wireguard kernel module
+      community.general.modprobe:
+        name: wireguard
+        persistent: present
+
 - name: Setting up docker
   ansible.builtin.import_playbook: setup_docker.yml
   tags:
