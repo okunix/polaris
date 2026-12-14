@@ -62,3 +62,7 @@
         user: "{{ created_user.name }}"
         state: present
         key: "{{ user_authorized_keys }}"
+
+    - name: Changing remote user
+      ansible.builtin.set_fact:
+        ansible_user: "{{ created_user.name }}"
