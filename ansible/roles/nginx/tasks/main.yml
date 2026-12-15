@@ -1,0 +1,39 @@
+---
+- name: Installing nginx
+  ansible.builtin.include_tasks:
+    file: "install_{{ ansible_facts['os_family'] | lower }}.yml"
+
+- name: Create nginx group
+  when: nginx_group is defined
+  ansible.builtin.group:
+    name: "{{ nginx_group }}"
+    system: true
+    state: present
+
+- name: Create nginx user
+  when: nginx_user is defined
+  ansible.builtin.user:
+    name: "{{ nginx_user }}"
+    group: "{{ nginx_group }}"
+    groups: ""
+    append: false
+    system: true
+    shell: /sbin/nologin
+    home: /nonexistent
+    create_home: false
+    password_lock: true
+    state: present
+
+- name: Copying nginx config
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/nginx.conf
+    mode: "0644"
+    owner: root
+  notify: Restart nginx
+
+- name: Starting nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true

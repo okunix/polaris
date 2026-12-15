@@ -1,0 +1,6 @@
+---
+- name: Installing nginx packages
+  ansible.builtin.apt:
+    name:
+      - nginx
+      - libnginx-mod-stream

@@ -1,0 +1,6 @@
+---
+- name: Installing nginx packages
+  community.general.apk:
+    name:
+      - nginx
+      - nginx-mod-stream
