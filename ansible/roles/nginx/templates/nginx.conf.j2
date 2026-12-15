@@ -10,7 +10,7 @@ events {
 }
 
 http {
-    include       mime.types;
+    include       /etc/nginx/mime.types;
     default_type  {{ nginx_default_type }};
 
     {% for i in nginx_upstreams %}

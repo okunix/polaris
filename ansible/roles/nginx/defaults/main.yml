@@ -5,6 +5,7 @@ nginx_group: nginx
 nginx_worker_connections: 1024
 nginx_default_type: application/octet-stream
 
+nginx_upstreams: []
 # nginx_upstreams:
 #   - name: backend
 #     servers:
@@ -12,6 +13,7 @@ nginx_default_type: application/octet-stream
 #       - server2.example.org:3333
 #       - server3.example.org weight=5;
 
+nginx_virtual_hosts: []
 # nginx_virtual_hosts:
 #   - listen: 80
 #     server_name: example.org
