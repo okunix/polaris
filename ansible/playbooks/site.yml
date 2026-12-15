@@ -75,7 +75,7 @@
     - configure_kubernetes
 
 - name: Setup nginx
-  hosts: polaris
+  hosts: webserver
   become: true
   tags:
     - nginx

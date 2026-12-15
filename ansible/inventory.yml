@@ -3,7 +3,8 @@ polaris:
     polaris.local:
       ansible_port: 2244
 
-prod:
+
+webserver:
   children:
     polaris: {}
 
