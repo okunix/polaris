@@ -39,6 +39,9 @@ http {
             index {{ j.index }};
             {% endif %}
             {% endif %}
+            {% if j.extra_config is defined %}
+            {{ j.extra_config }}
+            {% endif %}
         }
         {% endfor %}
 

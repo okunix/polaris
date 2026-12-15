@@ -20,6 +20,8 @@ nginx_virtual_hosts: []
 #     locations:
 #       - path: /
 #         proxy_pass: http://backend
+#         extra_config: |
+#           proxy_set_header Host $http_host;
 #     extra_config: |
 #       ssl_certificate      cert.pem;
 #       ssl_certificate_key  cert.key;
