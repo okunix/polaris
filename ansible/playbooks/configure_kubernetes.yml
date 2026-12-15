@@ -31,3 +31,12 @@
                 websecure:
                   port: 9443
                   exposedPort: 9443
+
+    - name: Creating namespace for terraform state
+      kubernetes.core.k8s:
+        state: present
+        definition:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: terraform
