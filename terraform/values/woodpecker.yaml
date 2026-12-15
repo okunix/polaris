@@ -14,9 +14,9 @@ agent:
 server:
   env:
     WOODPECKER_OPEN: "false"
-    WOODPECKER_ADMIN: "yusuf"
+    WOODPECKER_ADMIN: "okunix"
     WOODPECKER_FORCE_IGNORE_SERVICE_FAILURE: "false"
-    # WOODPECKER_HOST: "http://ci.polaris.local"
+    WOODPECKER_HOST: "http://ci.polaris.local"
     WOODPECKER_FORGEJO: "true"
     WOODPECKER_FORGEJO_URL: "https://codeberg.org"
     WOODPECKER_FORGEJO_CLIENT:
