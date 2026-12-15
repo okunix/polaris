@@ -85,6 +85,14 @@ ufw_rules:
     port: 6443
     proto: tcp
     from_ip: 10.0.0.0/8
+  - rule: allow
+    port: 80
+    proto: tcp
+    from_ip: 10.0.0.0/8
+  - rule: allow
+    port: 80
+    proto: tcp
+    from_ip: 192.168.0.0/16
 
 k3s_version: "v1.37.3+k3s1"
 k3s_server_config_mode: "0640"
@@ -93,3 +101,19 @@ server_config_yaml: |
   tls-san:
     - {{ api_endpoint }}
   flannel-backend: wireguard-native
+
+nginx_virtual_hosts:
+  - listen: 80
+    server_name: "*.polaris.local"
+    locations:
+      - path: /
+        proxy_pass: http://127.0.0.1:9080
+        extra_config: |
+          proxy_set_header Host $http_host;
+  - listen: 443
+    server_name: "*.polaris.local"
+    locations:
+      - path: /
+        proxy_pass: http://127.0.0.1:9443
+        extra_config: |
+          proxy_set_header Host $http_host;

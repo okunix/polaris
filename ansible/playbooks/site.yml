@@ -73,3 +73,11 @@
   ansible.builtin.import_playbook: configure_kubernetes.yml
   tags:
     - configure_kubernetes
+
+- name: Setup nginx
+  hosts: polaris
+  become: true
+  tags:
+    - nginx
+  roles:
+    - role: nginx
