@@ -10,4 +10,7 @@ ansible-playbook playbooks/site.yml -u root # initial run when no admin user is 
 ansible-playbook playbooks/site.yml # further bootstrap using admin user
 
 ansible-playbook playbooks/site.yml --tags k3s # run k3s related tasks
+
+# applying helm charts
+terraform -chdir=terraform apply
 ```
