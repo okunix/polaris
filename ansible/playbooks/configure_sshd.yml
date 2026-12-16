@@ -19,6 +19,7 @@
         line: "{{ item.line }}"
         regex: "{{ item.regex }}"
         validate: "sshd -T -f %s"
+        backup: true
       loop:
         - line: "Port {{ sshd_port }}"
           regex: "^#?Port"
