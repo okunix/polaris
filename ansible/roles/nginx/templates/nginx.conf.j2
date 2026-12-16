@@ -50,5 +50,7 @@ http {
         {% endif %}
     }
     {% endfor %}
-}
 
+    {{ nginx_http_extra_config }}
+}
+{{ nginx_extra_config }}

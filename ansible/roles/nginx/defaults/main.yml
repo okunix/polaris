@@ -25,3 +25,6 @@ nginx_virtual_hosts: []
 #     extra_config: |
 #       ssl_certificate      cert.pem;
 #       ssl_certificate_key  cert.key;
+
+nginx_extra_config: ""
+nginx_http_extra_config: ""
