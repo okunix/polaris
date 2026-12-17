@@ -1,0 +1,9 @@
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  hosts:
+    - grafana.polaris.local
+  # tls:
+  #   - secretName: grafana-server-tls
+  #     hosts:
+  #       - grafana.polaris.local

@@ -89,3 +89,33 @@ resource "helm_release" "cert_manager" {
     }
   })]
 }
+
+resource "helm_release" "prometheus" {
+  name       = "prometheus"
+  chart      = "prometheus"
+  repository = "oci://ghcr.io/prometheus-community/charts"
+  version    = "31.3.1"
+
+  namespace        = "monitoring"
+  create_namespace = true
+
+  atomic          = true
+  cleanup_on_fail = true
+
+  values = [file("${path.root}/values/prometheus.yaml")]
+}
+
+resource "helm_release" "grafana" {
+  name       = "grafana"
+  chart      = "grafana"
+  repository = "oci://ghcr.io/grafana-community/helm-charts"
+  version    = "15.3.0"
+
+  namespace        = "monitoring"
+  create_namespace = true
+
+  atomic          = true
+  cleanup_on_fail = true
+
+  values = [file("${path.root}/values/grafana.yaml")]
+}
