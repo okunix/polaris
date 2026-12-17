@@ -1,0 +1,7 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: polaris-ca
+spec:
+  ca:
+    secretName: polaris-ca-secret

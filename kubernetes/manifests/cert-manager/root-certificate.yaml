@@ -1,0 +1,17 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: polaris-ca
+  namespace: cert-manager
+spec:
+  isCA: true
+  commonName: Polaris Root CA
+  secretName: polaris-ca-secert
+  duration: 87600h
+  privateKey:
+    algorithm: RSA
+    size: 8192
+    rotationPolicy: Never
+  issuerRef:
+    name: selfsigned
+    kind: ClusterIssuer

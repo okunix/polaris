@@ -119,3 +119,18 @@ resource "helm_release" "grafana" {
 
   values = [file("${path.root}/values/grafana.yaml")]
 }
+
+resource "kubernetes_manifest" "selfsigned_issuer" {
+  depends_on = [helm_release.cert_manager]
+  manifest   = yamldecode(file("${path.root}/../kubernetes/manifests/cert-manager/selfsigned-issuer.yaml"))
+}
+
+resource "kubernetes_manifest" "root_certificate" {
+  depends_on = [kubernetes_manifest.selfsigned_issuer]
+  manifest   = yamldecode(file("${path.root}/../kubernetes/manifests/cert-manager/root-certificate.yaml"))
+}
+
+resource "kubernetes_manifest" "root_issuer" {
+  depends_on = [kubernetes_manifest.root_certificate]
+  manifest   = yamldecode(file("${path.root}/../kubernetes/manifests/cert-manager/root-issuer.yaml"))
+}
