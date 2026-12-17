@@ -1,0 +1,49 @@
+knownLastVersion: true
+
+replicaCount: 1
+
+runner:
+  config:
+    create: false
+    existingSecret: "forgejo-codeberg-config"
+    file:
+      log:
+        level: "info"
+      runner:
+        file: ".runner"
+        capacity: 1
+        envs:
+          DOCKER_HOST: tcp://127.0.0.1:2376
+          DOCKER_TLS_VERIFY: 1
+          DOCKER_CERT_PATH: /certs/client
+        labels:
+          - debian:docker://docker.io/library/node:lts
+          - ubuntu-latest:docker://ghcr.io/catthehacker/ubuntu:act-latest
+          - alpine-latest:docker://docker.io/library/alpine:latest
+      container:
+        network: host
+        enable_ipv6: false
+        privileged: false
+        options: -v /certs/client:/certs/client
+        valid_volumes:
+          - /certs/client
+
+dind:
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 1Gi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+securityContext:
+  privileged: true
+
+resources:
+  limits:
+    cpu: 1000m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
