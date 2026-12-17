@@ -70,3 +70,22 @@ resource "helm_release" "sealed_secrets" {
     fullnameOverride = "sealed-secrets-controller"
   })]
 }
+
+resource "helm_release" "cert_manager" {
+  name       = "cert-manager"
+  chart      = "cert-manager"
+  repository = "oci://quay.io/jetstack/charts"
+
+  version          = "v1.21.3"
+  namespace        = "cert-manager"
+  create_namespace = true
+
+  atomic          = true
+  cleanup_on_fail = true
+
+  values = [yamlencode({
+    crds = {
+      enabled = true
+    }
+  })]
+}
