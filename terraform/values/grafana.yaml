@@ -3,7 +3,9 @@ ingress:
   ingressClassName: traefik
   hosts:
     - grafana.polaris.local
-  # tls:
-  #   - secretName: grafana-server-tls
-  #     hosts:
-  #       - grafana.polaris.local
+  annotations:
+    cert-manager.io/cluster-issuer: polaris-ca
+  tls:
+    - secretName: grafana-server-tls
+      hosts:
+        - grafana.polaris.local

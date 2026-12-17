@@ -9,7 +9,9 @@ server:
     hosts:
       - prometheus.polaris.local
 
-    # tls:
-    #   - secretName: prometheus-server-tls
-    #     hosts:
-    #       - prometheus.polaris.local
+    annotations:
+      cert-manager.io/cluster-issuer: polaris-ca
+    tls:
+      - secretName: prometheus-server-tls
+        hosts:
+          - prometheus.polaris.local
