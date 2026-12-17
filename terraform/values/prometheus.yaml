@@ -11,6 +11,7 @@ server:
 
     annotations:
       cert-manager.io/cluster-issuer: polaris-ca
+      traefik.ingress.kubernetes.io/router.middlewares: kube-system-traefik-https-redirect@kubernetescrd
     tls:
       - secretName: prometheus-server-tls
         hosts:

@@ -134,3 +134,7 @@ resource "kubernetes_manifest" "root_issuer" {
   depends_on = [kubernetes_manifest.root_certificate]
   manifest   = yamldecode(file("${path.root}/../kubernetes/manifests/cert-manager/root-issuer.yaml"))
 }
+
+resource "kubernetes_manifest" "traefik_https_redirect" {
+  manifest = yamldecode(file("${path.root}/../kubernetes/manifests/traefik-https-redirect-middleware.yaml"))
+}

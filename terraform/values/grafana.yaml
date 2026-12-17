@@ -5,6 +5,7 @@ ingress:
     - grafana.polaris.local
   annotations:
     cert-manager.io/cluster-issuer: polaris-ca
+    traefik.ingress.kubernetes.io/router.middlewares: kube-system-traefik-https-redirect@kubernetescrd
   tls:
     - secretName: grafana-server-tls
       hosts:
