@@ -6,7 +6,7 @@ metadata:
 spec:
   isCA: true
   commonName: Polaris Root CA
-  secretName: polaris-ca-secert
+  secretName: polaris-ca-secret
   duration: 87600h
   privateKey:
     algorithm: RSA
