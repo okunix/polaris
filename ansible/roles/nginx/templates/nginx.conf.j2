@@ -1,3 +1,6 @@
+{%- if nginx_stream is defined %}
+load_module /usr/lib/nginx/modules/ngx_stream_module.so;
+{% endif %}
 {% if nginx_user is defined %}
 user {{ nginx_user }}{% if nginx_group is defined%} {{ nginx_group -}}{%endif%};
 {% endif %}
@@ -9,19 +12,22 @@ events {
     worker_connections  {{ nginx_worker_connections }};
 }
 
+{% if nginx_http is defined %}
 http {
     include       /etc/nginx/mime.types;
-    default_type  {{ nginx_default_type }};
+    default_type  {{ nginx_http.default_type }};
 
-    {% for i in nginx_upstreams %}
+    {% if nginx_http.upstreams is defined %}
+    {% for i in nginx_http.upstreams %}
     upstream {{ i.name }} {
         {% for j in i.servers %}
         server {{ j }};
         {% endfor %}
     }
     {% endfor %}
+    {% endif %}
 
-    {% for i in nginx_virtual_hosts %}
+    {% for i in nginx_http.virtual_hosts %}
     server {
         listen {{ i.listen | default(80) -}};
         server_name {{ i.server_name }};
@@ -51,6 +57,39 @@ http {
     }
     {% endfor %}
 
-    {{ nginx_http_extra_config }}
+    {% if nginx_http.extra_config is defined %}
+    {{ nginx_http.extra_config }}
+    {% endif %}
 }
+{% endif %}
+{% if nginx_stream is defined %}
+stream {
+    {% if nginx_stream.upstreams is defined %}
+    {% for i in nginx_stream.upstreams %}
+    upstream {{ i.name }} {
+        {% for j in i.servers %}
+        server {{ j }};
+        {% endfor %}
+    }
+    {% endfor %}
+    {% endif %}
+
+    {% if nginx_stream.servers is defined %}
+    {% for i in nginx_stream.servers %}
+    server {
+        listen {{ i.listen -}};
+        {% if i.proxy_pass is defined %}
+        proxy_pass {{ i.proxy_pass }};
+        {% endif %}
+        {% if i.extra_config is defined %}
+        {{ i.extra_config }}
+        {% endif %}
+    }
+    {% endfor %}
+    {% endif %}
+    {% if nginx_stream.extra_config is defined %}
+    {{ nginx_stream.extra_config }}
+    {% endif %}
+}
+{% endif %}
 {{ nginx_extra_config }}

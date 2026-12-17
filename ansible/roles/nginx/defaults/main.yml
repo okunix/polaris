@@ -3,28 +3,41 @@ nginx_worker_processes: auto
 nginx_user: nginx
 nginx_group: nginx
 nginx_worker_connections: 1024
-nginx_default_type: application/octet-stream
-
-nginx_upstreams: []
-# nginx_upstreams:
-#   - name: backend
-#     servers:
-#       - server1.example.org
-#       - server2.example.org:3333
-#       - server3.example.org weight=5;
-
-nginx_virtual_hosts: []
-# nginx_virtual_hosts:
-#   - listen: 80
-#     server_name: example.org
-#     locations:
-#       - path: /
-#         proxy_pass: http://backend
-#         extra_config: |
-#           proxy_set_header Host $http_host;
-#     extra_config: |
-#       ssl_certificate      cert.pem;
-#       ssl_certificate_key  cert.key;
 
 nginx_extra_config: ""
-nginx_http_extra_config: ""
+
+# nginx_http:
+#   default_type: application/octet-stream
+#   extra_config: ""
+#   upstreams:
+#     - name: backend
+#       servers:
+#         - server1.example.org
+#         - server2.example.org:3333
+#         - server3.example.org weight=5;
+#   virtual_hosts:
+#     - listen: 80
+#       server_name: example.org
+#       locations:
+#         - path: /
+#           proxy_pass: http://backend
+#           extra_config: |
+#             proxy_set_header Host $http_host;
+#       extra_config: |
+#         ssl_certificate      cert.pem;
+#         ssl_certificate_key  cert.key;
+
+# nginx_stream:
+#   extra_config: ""
+#   upstreams:
+#     - name: backend
+#       servers:
+#         - server1.example.org
+#         - server2.example.org:3333
+#         - server3.example.org weight=5;
+#   servers:
+#     - listen: 1337
+#       proxy_pass: http://backend
+#       extra_config: |
+#         ssl_certificate      cert.pem;
+#         ssl_certificate_key  cert.key;
