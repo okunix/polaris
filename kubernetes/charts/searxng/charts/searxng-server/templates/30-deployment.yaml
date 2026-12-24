@@ -56,6 +56,17 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       serviceAccountName: {{ include "searxng-server.serviceAccountName" . }}
+      initContainers:
+        - name: waiting-for-valkey
+          image: alpine:latest
+          command:
+            - sh
+            - -c
+            - |
+              until nc -z {{ (.Values.valkeyHost | split ":")._0 }} {{ (.Values.valkeyHost | split ":")._1 }}; do
+                echo "Waiting for valkey..."
+                sleep 2
+              done
       containers:
         - name: searxng
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
