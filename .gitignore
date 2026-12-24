@@ -24,3 +24,6 @@ planout
 
 *.crt
 *.key
+
+*.tgz
+*.tar*

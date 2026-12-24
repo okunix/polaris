@@ -1,0 +1,16 @@
+apiVersion: v2
+name: searxng
+description: SearXNG helm chart
+type: application
+version: 0.1.0
+appVersion: "latest"
+dependencies:
+  - name: valkey
+    version: 7.0.2
+    condition: valkey.enabled
+    repository: https://charts.bitnami.com/bitnami
+  - name: searxng-server
+    version: 0.1.0
+    condition: searxng-server.enabled
+    repository: file://./charts/searxng-server
+icon: https://docs.searxng.org/_static/searxng-wordmark.svg

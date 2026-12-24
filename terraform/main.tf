@@ -138,3 +138,26 @@ resource "kubernetes_manifest" "root_issuer" {
 resource "kubernetes_manifest" "traefik_https_redirect" {
   manifest = yamldecode(file("${path.root}/../kubernetes/manifests/traefik-https-redirect-middleware.yaml"))
 }
+
+resource "kubernetes_manifest" "searxng_namespace" {
+  manifest = yamldecode(file("${path.root}/../kubernetes/manifests/searxng-namespace.yaml"))
+}
+
+resource "kubernetes_manifest" "searxng_sealed_secret" {
+  depends_on = [kubernetes_manifest.searxng_namespace]
+  manifest   = yamldecode(file("${path.root}/../kubernetes/manifests/searxng-sealed-secret.yaml"))
+}
+
+resource "helm_release" "searxng" {
+  depends_on = [kubernetes_manifest.searxng_sealed_secret]
+  name       = "searxng"
+  chart      = "searxng"
+  repository = "../kubernetes/charts"
+
+  namespace = "searxng"
+
+  atomic          = true
+  cleanup_on_fail = true
+
+  values = [file("${path.root}/values/searxng.yaml")]
+}

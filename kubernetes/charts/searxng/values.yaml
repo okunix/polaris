@@ -1,0 +1,6 @@
+valkey:
+  enabled: true
+  fullnameOverride: searxng-valkey
+
+searxng-server:
+  enabled: true

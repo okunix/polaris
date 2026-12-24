@@ -1,0 +1,7 @@
+apiVersion: v2
+name: searxng-server
+description: SearXNG server helm chart
+type: application
+version: 0.1.0
+appVersion: "latest"
+icon: https://docs.searxng.org/_static/searxng-wordmark.svg

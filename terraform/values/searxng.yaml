@@ -1,0 +1,31 @@
+valkey:
+  enabled: true
+  fullnameOverride: searxng-valkey
+  auth:
+    existingSecret: "searxng-valkey-creds"
+    existingSecretPasswordKey: "password"
+
+searxng-server:
+  enabled: true
+  fullnameOverride: searxng-server
+
+  valkeyHost: searxng-valkey-primary:6379
+  valkeyPassword:
+    secretName: "searxng-valkey-creds"
+    secretKey: "password"
+
+  ingress:
+    enabled: true
+    className: traefik
+    annotations:
+      cert-manager.io/cluster-issuer: polaris-ca
+      traefik.ingress.kubernetes.io/router.middlewares: kube-system-traefik-https-redirect@kubernetescrd
+    hosts:
+      - host: searxng.polaris.local
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - secretName: searxng-server-tls
+        hosts:
+          - searxng.polaris.local

@@ -1,0 +1,9 @@
+dependencies:
+- name: valkey
+  repository: https://charts.bitnami.com/bitnami
+  version: 7.0.2
+- name: searxng-server
+  repository: file://./charts/searxng-server
+  version: 0.1.0
+digest: sha256:a5f9621f8aaf134c7225af44c9922bbb401dbd9311de5f0029a5cf303a12963b
+generated: "2026-12-24T17:11:25.892414832+03:00"
